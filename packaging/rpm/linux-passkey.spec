@@ -11,7 +11,7 @@ Version:        0.1.0
 Release:        1%{?dist}
 Summary:        Passkeys for Linux (FIDO2 / WebAuthn authenticator)
 License:        GPL-3.0-or-later
-URL:            https://github.com/HaythmKenway/Linux-Passkey
+URL:            https://github.com/Namnarak/Cytech-Linux-Passkey
 Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 

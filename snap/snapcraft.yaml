@@ -44,9 +44,9 @@ description: |
     sudo snap connect linux-passkey:browser-hosts
 
   The snap does not include the virtual USB security key for browsers without the extension; the .deb from the project's releases does.
-website: https://github.com/HaythmKenway/Linux-Passkey
-source-code: https://github.com/HaythmKenway/Linux-Passkey
-issues: https://github.com/HaythmKenway/Linux-Passkey/issues
+website: https://github.com/Namnarak/Cytech-Linux-Passkey
+source-code: https://github.com/Namnarak/Cytech-Linux-Passkey
+issues: https://github.com/Namnarak/Cytech-Linux-Passkey/issues
 license: GPL-3.0-or-later
 icon: data/icons/hicolor/scalable/apps/io.github.haythmkenway.Passkey.svg
 base: core24

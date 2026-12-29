@@ -48,14 +48,30 @@ Without the GNOME extension, approval prompts open in a window of their own, so 
 
 ## Install
 
-Signed repositories for every major distribution family are at **[packages.akileswar.com/linux-passkey](https://packages.akileswar.com/linux-passkey/)**, so updates arrive with the system's own. Each [release](https://github.com/HaythmKenway/Linux-Passkey/releases) also has the packages to download.
-
-### Debian 13+, Ubuntu 24.04+, Mint, Pop!_OS
+No package repository or release is published for this version yet, so build it from a clone:
 
 ```sh
-curl -fsSL https://packages.akileswar.com/linux-passkey/linux-passkey.gpg | sudo tee /usr/share/keyrings/linux-passkey.gpg >/dev/null
-echo "deb [signed-by=/usr/share/keyrings/linux-passkey.gpg] https://packages.akileswar.com/linux-passkey/apt stable main" | sudo tee /etc/apt/sources.list.d/linux-passkey.list
-sudo apt update && sudo apt install linux-passkey gnome-shell-extension-linux-passkey
+git clone https://github.com/Namnarak/Cytech-Linux-Passkey
+cd Cytech-Linux-Passkey
+```
+
+Debian, Ubuntu:
+
+```sh
+make deb && sudo apt install ../linux-passkey_*.deb
+```
+
+Fedora (needs `rpm-build`):
+
+```sh
+make rpm && sudo dnf install dist/linux-passkey-*.rpm
+```
+
+Arch Linux and its derivatives:
+
+```sh
+make dist && cp dist/linux-passkey-*.tar.gz packaging/arch/
+cd packaging/arch && makepkg --skipchecksums && sudo pacman -U linux-passkey-[0-9]*.pkg.tar.zst
 ```
 
 Ubuntu Desktop kernels include the `uhid` module. Minimal and server installs (the `linux-image-virtual` kernel) keep it in `linux-modules-extra`; the package warns at install time if it is missing:
@@ -63,48 +79,6 @@ Ubuntu Desktop kernels include the `uhid` module. Minimal and server installs (t
 ```sh
 sudo apt install linux-modules-extra-$(uname -r)
 ```
-
-### Fedora 41+, RHEL 10, AlmaLinux 10, Rocky Linux 10
-
-```sh
-sudo curl -fsSL https://packages.akileswar.com/linux-passkey/rpm/fedora/linux-passkey.repo -o /etc/yum.repos.d/linux-passkey.repo
-sudo dnf install linux-passkey gnome-shell-extension-linux-passkey
-```
-
-### openSUSE Tumbleweed
-
-```sh
-sudo zypper addrepo https://packages.akileswar.com/linux-passkey/rpm/opensuse/linux-passkey.repo
-sudo zypper install linux-passkey gnome-shell-extension-linux-passkey
-```
-
-### Arch Linux, Manjaro, EndeavourOS
-
-From the AUR ([`linux-passkey`](https://aur.archlinux.org/packages/linux-passkey)):
-
-```sh
-yay -S linux-passkey gnome-shell-extension-linux-passkey
-# or: paru -S linux-passkey gnome-shell-extension-linux-passkey
-# or manually:
-# git clone https://aur.archlinux.org/linux-passkey.git && cd linux-passkey && makepkg -si
-systemctl --user enable --now linux-passkey.service
-```
-
-Note: the AUR `passkeyd` / `passkeyd-bin` packages are a different project
-([bjn7/passkeyd](https://github.com/bjn7/passkeyd)) that installs the same
-`/usr/bin/passkeyd` path, so they conflict with `linux-passkey`.
-
-Or from the signed repository:
-
-```sh
-curl -fsSL https://packages.akileswar.com/linux-passkey/linux-passkey.asc -o /tmp/linux-passkey.asc
-sudo pacman-key --add /tmp/linux-passkey.asc && sudo pacman-key --lsign-key C3BEB74EE9AD4A01826354C98487FCECCDB6CDB7
-printf '\n[linux-passkey]\nServer = https://packages.akileswar.com/linux-passkey/arch\n' | sudo tee -a /etc/pacman.conf
-sudo pacman -Sy linux-passkey gnome-shell-extension-linux-passkey
-systemctl --user enable --now linux-passkey.service
-```
-
-The recipe is [`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD) for building it yourself.
 
 ### Then
 
@@ -274,10 +248,10 @@ Bus name `io.github.haythmkenway.Passkey.Daemon`, object `/io/github/haythmkenwa
 
 Bug reports, test results from your distribution and browser, translations and code are all welcome.
 
-- **Report a problem:** [open an issue](https://github.com/HaythmKenway/Linux-Passkey/issues) with your distribution, desktop, browser, how you installed Linux Passkey, and the output of `journalctl --user -u linux-passkey -b | tail -50`.
+- **Report a problem:** [open an issue](https://github.com/Namnarak/Cytech-Linux-Passkey/issues) with your distribution, desktop, browser, how you installed Linux Passkey, and the output of `journalctl --user -u linux-passkey -b | tail -50`.
 - **Send a change:** fork the repository, make your change on a branch, run `make check` and `make lint`, and open a pull request. Add a test for every fix; CI runs the suite on Ubuntu 22.04 and 24.04 and builds the packages.
 - **Translate:** see [Translations](#translations).
-- **Security issues:** please report them privately through [GitHub's security advisories](https://github.com/HaythmKenway/Linux-Passkey/security/advisories/new) rather than in a public issue.
+- **Security issues:** please report them privately through [GitHub's security advisories](https://github.com/Namnarak/Cytech-Linux-Passkey/security/advisories/new) rather than in a public issue.
 
 ## License
 

@@ -1,11 +1,10 @@
-# Maintainer: HaythmKenway <akileswar2002@protonmail.com>
+# Maintainer: Namnarak
+# Contributor: HaythmKenway <akileswar2002@protonmail.com>
 # Contributor: 9M2PJU <9m2pju@hamradio.my>
 # Linux Passkey for Arch Linux and its derivatives.
 #
-# Stable release tarball from GitHub. The same file builds the AUR package
-# (https://aur.archlinux.org/packages/linux-passkey) and the pacman
-# repository at packages.akileswar.com; CI refreshes sha256sums from the
-# tarball before building, so update it on every version bump.
+# Builds from the release tarball; CI refreshes sha256sums from the tarball
+# before building, so update it on every version bump.
 
 pkgbase=linux-passkey
 pkgname=(linux-passkey gnome-shell-extension-linux-passkey)
@@ -13,7 +12,7 @@ pkgver=0.1.0
 pkgrel=1
 pkgdesc='Passkeys for Linux (FIDO2 / WebAuthn authenticator)'
 arch=(any)
-url='https://github.com/HaythmKenway/Linux-Passkey'
+url='https://github.com/Namnarak/Cytech-Linux-Passkey'
 license=(GPL-3.0-or-later)
 source=("$url/releases/download/v$pkgver/linux-passkey-$pkgver.tar.gz")
 sha256sums=('93146fd59aec59f623801baf47fa23933fea4586365de2cfcd031e34c3e190a0')

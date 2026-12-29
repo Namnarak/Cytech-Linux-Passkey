@@ -179,7 +179,7 @@ jobs:
           path: build/*.pkg.tar.zst
           if-no-files-found: error
 
-  # The repositories served at packages.akileswar.com/linux-passkey. Every run
+  # Signed package repositories (no host is set up for them yet). Every run
   # builds them and installs from them on each family with signatures checked;
   # a tag signs them with the release key (secret LINUX_PASSKEY_GPG_KEY),
   # anything else with a throwaway key.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build the apt, dnf/zypper and pacman repositories for packages.akileswar.com
+# Build the apt, dnf/zypper and pacman repositories
 # from a release's packages.
 #
 #   tools/make-repo.sh PACKAGES OUT
@@ -22,7 +22,8 @@ set -eu
 PACKAGES=$(cd "$1" && pwd)
 mkdir -p "$2"
 OUT=$(cd "$2" && pwd)
-BASE=${BASE:-https://packages.akileswar.com/linux-passkey}
+# Set BASE to wherever you host the tree; the default points nowhere.
+BASE=${BASE:-https://example.invalid/linux-passkey}
 GPG_FPR=${GPG_FPR:-}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VERSION=$(cd "$ROOT" && python3 -c 'import linux_passkey; print(linux_passkey.__version__)')
@@ -60,7 +61,7 @@ done
     -o APT::FTPArchive::Release::Codename=stable \
     -o APT::FTPArchive::Release::Architectures="$APT_ARCHES" \
     -o APT::FTPArchive::Release::Components=main \
-    -o APT::FTPArchive::Release::Description="Linux Passkey from packages.akileswar.com" \
+    -o APT::FTPArchive::Release::Description="Linux Passkey" \
     release dists/stable > dists/stable/Release)
 gpgsign --clearsign -o "$apt/dists/stable/InRelease" "$apt/dists/stable/Release"
 gpgsign --detach-sign --armor -o "$apt/dists/stable/Release.gpg" "$apt/dists/stable/Release"
@@ -129,7 +130,7 @@ manifest = {
     "title": "Linux Passkey",
     "version": os.environ["VERSION"],
     "tag": os.environ["TAG"],
-    "repo": "HaythmKenway/Linux-Passkey",
+    "repo": "Namnarak/Cytech-Linux-Passkey",
     "fingerprint": os.environ["FINGERPRINT"],
     "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
 }

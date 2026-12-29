@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Serve a tree from make-repo.sh the way packages.akileswar.com does.
+"""Serve a tree from make-repo.sh the way a package host would.
 
     tools/serve-repo.py TREE PACKAGES [PORT]
 
