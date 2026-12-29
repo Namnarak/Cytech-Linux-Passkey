@@ -4,6 +4,8 @@
 
 # Linux Passkey
 
+> **Modified version** of [HaythmKenway/Linux-Passkey](https://github.com/HaythmKenway/Linux-Passkey), changed by Namnarak on 2026-12-29 and licensed GPL-3.0-or-later. It is not an official release.
+
 **Windows Hello-style passkeys for Linux.**
 
 Create and use passkeys on any website, confirmed with your Linux password or fingerprint.<br>
