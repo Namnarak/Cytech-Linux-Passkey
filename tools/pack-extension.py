@@ -1,8 +1,8 @@
 #!/usr/bin/python3
 """Build the browser extension zips for the Chrome Web Store and addons.mozilla.org.
 
-The source manifest serves both families for unpacked development; each
-store gets only the keys it accepts:
+The source manifest is the Chromium one, for loading unpacked; each store
+gets only the keys it accepts:
   * Chromium: no "key" (the store assigns the ID), no Firefox settings, a
     service worker background;
   * Firefox: no "key", no Chrome-only fields, background scripts.
@@ -23,10 +23,10 @@ def manifests():
     base.pop("key", None)
     chromium = dict(base)
     chromium.pop("browser_specific_settings", None)
-    chromium["background"] = {"service_worker": base["background"]["service_worker"]}
     firefox = dict(base)
     firefox.pop("minimum_chrome_version", None)
-    firefox["background"] = {"scripts": base["background"]["scripts"]}
+    # Firefox has no extension service workers.
+    firefox["background"] = {"scripts": [base["background"]["service_worker"]]}
     return {"chromium": chromium, "firefox": firefox}
 
 

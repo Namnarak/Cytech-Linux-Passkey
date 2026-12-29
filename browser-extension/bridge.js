@@ -10,7 +10,8 @@ window.addEventListener('message', event => {
     const data = event.data;
     if (event.source !== window || data?.linuxPasskey !== 'request')
         return;
-    const reply = message => window.postMessage({linuxPasskey: 'reply', id: data.id, ...message}, '*');
+    // message carries the native host's own id, so ours must come after it.
+    const reply = message => window.postMessage({...message, linuxPasskey: 'reply', id: data.id}, '*');
     let sent;
     try {
         sent = chrome.runtime.sendMessage({
