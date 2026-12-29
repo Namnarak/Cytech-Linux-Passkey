@@ -47,9 +47,6 @@ description: |
 website: https://github.com/HaythmKenway/Linux-Passkey
 source-code: https://github.com/HaythmKenway/Linux-Passkey
 issues: https://github.com/HaythmKenway/Linux-Passkey/issues
-donation:
-  - https://paypal.me/0x4kil
-  - https://github.com/HaythmKenway/Linux-Passkey#support-the-project
 license: GPL-3.0-or-later
 icon: data/icons/hicolor/scalable/apps/io.github.haythmkenway.Passkey.svg
 base: core24

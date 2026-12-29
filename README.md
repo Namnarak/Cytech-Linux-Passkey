@@ -11,7 +11,7 @@
 Create and use passkeys on any website, confirmed with your Linux password or fingerprint.<br>
 No phone, no hardware key, and no "partial passkey support" warnings.
 
-[Install](#install) · [Using it](#using-it) · [Contributing](#contributing) · [Support the project](#support-the-project)
+[Install](#install) · [Using it](#using-it) · [Contributing](#contributing)
 
 </div>
 
@@ -278,21 +278,6 @@ Bug reports, test results from your distribution and browser, translations and c
 - **Send a change:** fork the repository, make your change on a branch, run `make check` and `make lint`, and open a pull request. Add a test for every fix; CI runs the suite on Ubuntu 22.04 and 24.04 and builds the packages.
 - **Translate:** see [Translations](#translations).
 - **Security issues:** please report them privately through [GitHub's security advisories](https://github.com/HaythmKenway/Linux-Passkey/security/advisories/new) rather than in a public issue.
-
-## Support the project
-
-Linux Passkey is free and open source, made in spare time. If it helps you, a donation keeps it going.
-
-| | |
-|---|---|
-| **PayPal** | [paypal.me/0x4kil](https://paypal.me/0x4kil) |
-| **UPI** | `akileswar2002@oksbi` |
-| **Bitcoin** | `13pu8fvcNt6Rx8tXJGfFDVWf59uhZuaFEp` |
-
-<p>
-<img src="docs/support/upi.png" alt="UPI QR code for akileswar2002@oksbi" width="160" height="160">&nbsp;&nbsp;
-<img src="docs/support/bitcoin.png" alt="Bitcoin QR code for 13pu8fvcNt6Rx8tXJGfFDVWf59uhZuaFEp" width="160" height="160">
-</p>
 
 ## License
 
