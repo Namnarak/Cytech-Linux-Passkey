@@ -10,7 +10,7 @@ window.addEventListener('message', event => {
     const data = event.data;
     if (event.source !== window || data?.linuxPasskey !== 'request')
         return;
-    // message carries the native host's own id, so ours must come after it.
+    // Page IDs are local to each frame; native host IDs use a global sequence.
     const reply = message => window.postMessage({...message, linuxPasskey: 'reply', id: data.id}, '*');
     let sent;
     try {
