@@ -19,4 +19,4 @@ In browser-extension/bridge.js, spread the host reply first and set `linuxPasske
 Blaming the passkey service's virtual security key, and missing Stripe credentials: neither caused the hang.
 
 ## Watch out
-No JS test covers bridge.js. Load unpacked from the repo folder to test; /usr/share holds the installed copy.
+tests/test_browser_bridge.cjs covers bridge.js (run by make lint). Load unpacked from the repo folder to test; /usr/share holds the installed copy.
