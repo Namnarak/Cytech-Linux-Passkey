@@ -1,3 +1,9 @@
+linux-passkey (1.1.0) noble; urgency=medium
+
+  * Bitwarden passkey import, sign-in hang fix and the dev.cytechteam app ID.
+
+ -- Namnarak <87424988+Namnarak@users.noreply.github.com>  Tue, 29 Dec 2026 12:00:00 +0700
+
 linux-passkey (0.1.0) noble; urgency=medium
 
   * Initial release: CTAP 2.1 software authenticator with virtual uhid

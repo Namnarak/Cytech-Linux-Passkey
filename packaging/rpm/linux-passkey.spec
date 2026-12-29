@@ -7,7 +7,7 @@
 # Fedora inside the library's package.
 
 Name:           linux-passkey
-Version:        0.1.0
+Version:        1.1.0
 Release:        1%{?dist}
 Summary:        Passkeys for Linux (FIDO2 / WebAuthn authenticator)
 License:        GPL-3.0-or-later
@@ -113,6 +113,9 @@ fi
 %{_datadir}/gnome-shell/extensions/passkey@cytechteam.dev/
 
 %changelog
+* Tue Dec 29 2026 Namnarak <87424988+Namnarak@users.noreply.github.com> - 1.1.0-1
+- Bitwarden passkey import, sign-in hang fix and the dev.cytechteam app ID.
+
 * Mon Oct 19 2026 Linux Passkey contributors <noreply@github.com> - 0.1.0-1
 - Initial release: CTAP 2.1 software authenticator with virtual uhid
   security key, Passkeys GTK app and GNOME Shell extension.

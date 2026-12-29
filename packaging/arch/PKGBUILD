@@ -8,7 +8,7 @@
 
 pkgbase=linux-passkey
 pkgname=(linux-passkey gnome-shell-extension-linux-passkey)
-pkgver=0.1.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Passkeys for Linux (FIDO2 / WebAuthn authenticator)'
 arch=(any)

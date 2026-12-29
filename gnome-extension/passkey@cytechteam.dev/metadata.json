@@ -5,5 +5,5 @@
   "shell-version": ["45", "46", "47", "48", "49", "50"],
   "url": "https://github.com/Namnarak/Cytech-Linux-Passkey",
   "gettext-domain": "linux-passkey",
-  "version-name": "0.1.0"
+  "version-name": "1.1.0"
 }
