@@ -48,7 +48,7 @@ website: https://github.com/Namnarak/Cytech-Linux-Passkey
 source-code: https://github.com/Namnarak/Cytech-Linux-Passkey
 issues: https://github.com/Namnarak/Cytech-Linux-Passkey/issues
 license: GPL-3.0-or-later
-icon: data/icons/hicolor/scalable/apps/io.github.haythmkenway.Passkey.svg
+icon: data/icons/hicolor/scalable/apps/dev.cytechteam.Passkey.svg
 base: core24
 confinement: strict
 grade: stable
@@ -67,16 +67,16 @@ slots:
   passkey-daemon:
     interface: dbus
     bus: session
-    name: io.github.haythmkenway.Passkey.Daemon
+    name: dev.cytechteam.Passkey.Daemon
 
 plugs:
   passkey-client:
     interface: dbus
     bus: session
-    name: io.github.haythmkenway.Passkey.Daemon
+    name: dev.cytechteam.Passkey.Daemon
   polkit:
     interface: polkit
-    action-prefix: io.github.haythmkenway.passkey
+    action-prefix: dev.cytechteam.passkey
   browser-hosts:
     interface: personal-files
     write:
@@ -112,8 +112,8 @@ apps:
   linux-passkey:
     command: usr/bin/linux-passkey
     command-chain: [bin/launch]
-    desktop: usr/share/applications/io.github.haythmkenway.Passkey.desktop
-    common-id: io.github.haythmkenway.Passkey
+    desktop: usr/share/applications/dev.cytechteam.Passkey.desktop
+    common-id: dev.cytechteam.Passkey
     extensions: [gnome]
     plugs: [passkey-client]
   native-host:
@@ -139,8 +139,8 @@ parts:
         "$CRAFT_PART_INSTALL/usr/libexec/linux-passkey/native-host"
       # The window's entry, with the icon by path: a snap cannot add to the
       # host's icon theme.
-      sed -i 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.haythmkenway.Passkey.svg|' \
-        "$CRAFT_PART_INSTALL/usr/share/applications/io.github.haythmkenway.Passkey.desktop"
+      sed -i 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/dev.cytechteam.Passkey.svg|' \
+        "$CRAFT_PART_INSTALL/usr/share/applications/dev.cytechteam.Passkey.desktop"
     stage-packages:
       - python3
       - python3-gi
@@ -163,8 +163,8 @@ parts:
     override-prime: |
       craftctl default
       # snapd installs the policy that the polkit plug's action-prefix names.
-      install -D -m 0644 "$CRAFT_PROJECT_DIR/data/io.github.haythmkenway.passkey.policy" \
-        meta/polkit/polkit.io.github.haythmkenway.passkey.policy
+      install -D -m 0644 "$CRAFT_PROJECT_DIR/data/dev.cytechteam.passkey.policy" \
+        meta/polkit/polkit.dev.cytechteam.passkey.policy
 
   launcher:
     plugin: dump

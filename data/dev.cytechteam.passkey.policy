@@ -5,11 +5,11 @@
 <policyconfig>
   <vendor>Linux Passkey</vendor>
   <vendor_url>https://github.com/Namnarak/Cytech-Linux-Passkey</vendor_url>
-  <icon_name>io.github.haythmkenway.Passkey</icon_name>
+  <icon_name>dev.cytechteam.Passkey</icon_name>
 
   <!-- User verification for passkeys: the user proves who they are with
        their own password (or fingerprint, if enabled in PAM). Never cached. -->
-  <action id="io.github.haythmkenway.passkey.verify">
+  <action id="dev.cytechteam.passkey.verify">
     <description>Verify your identity to use a passkey</description>
     <message>Confirm your identity to use your passkey</message>
     <defaults>

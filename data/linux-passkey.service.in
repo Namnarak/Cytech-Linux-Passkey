@@ -6,7 +6,7 @@ After=graphical-session.target
 
 [Service]
 Type=dbus
-BusName=io.github.haythmkenway.Passkey.Daemon
+BusName=dev.cytechteam.Passkey.Daemon
 ExecStart=@bindir@/passkeyd
 Restart=on-failure
 RestartSec=5

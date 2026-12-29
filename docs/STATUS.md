@@ -61,7 +61,7 @@ Then **log out and back in**.
 |---|---|---|
 | 1 | `ls -l /dev/uhid; getfacl /dev/uhid` | The device exists and your user has an `rw` ACL entry |
 | 2 | `systemctl --user status linux-passkey` | `active (running)`, no errors |
-| 3 | `gnome-extensions enable passkey@haythmkenway.github.io`, then open **Passkeys** | The top-bar icon appears; the app shows Running, Ready, and "GNOME Shell extension" |
+| 3 | `gnome-extensions enable passkey@cytechteam.dev`, then open **Passkeys** | The top-bar icon appears; the app shows Running, Ready, and "GNOME Shell extension" |
 | 4 | Visit https://webauthn.io, set *Authenticator Attachment: Cross-Platform* and *Discoverable Credential: Required*, then **Register** | The GNOME prompt says "Create a Passkey?", the polkit password dialog appears, registration succeeds, and the passkey shows in the app |
 | 4b | Same as 4 with fingerprint login enabled (`sudo pam-auth-update`) | polkit accepts your fingerprint |
 | 5 | On webauthn.io, **Authenticate** without a username | The prompt lists your account, then you are signed in |

@@ -27,7 +27,7 @@ class PasskeyApprovalDialog extends ModalDialog.ModalDialog {
 
         const icon = new St.Icon({
             gicon: Gio.ThemedIcon.new_from_names([
-                'io.github.haythmkenway.Passkey',
+                'dev.cytechteam.Passkey',
                 'dialog-password-symbolic',
             ]),
             icon_size: 48,

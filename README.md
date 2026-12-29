@@ -85,7 +85,7 @@ sudo apt install linux-modules-extra-$(uname -r)
 **Log out and back in.** This lets udev give your session access to `/dev/uhid` and starts the service. Then turn on the GNOME extension:
 
 ```sh
-gnome-extensions enable passkey@haythmkenway.github.io
+gnome-extensions enable passkey@cytechteam.dev
 ```
 
 ### From source
@@ -104,7 +104,7 @@ Then:
 sudo make install            # installs to /usr/local (udev/systemd/polkit files go to /usr)
 sudo modprobe uhid && sudo udevadm control --reload-rules && sudo udevadm trigger
 systemctl --user daemon-reload && systemctl --user enable --now linux-passkey.service
-gnome-extensions enable passkey@haythmkenway.github.io   # after logging in again
+gnome-extensions enable passkey@cytechteam.dev   # after logging in again
 ```
 
 `make deb`, `make rpm` and `makepkg` in `packaging/arch` build the distribution packages; `tools/make-repo.sh` builds the signed repositories from them, and CI does both for each release.
@@ -118,7 +118,7 @@ The service registers the extension's native messaging host with every browser i
 
 ### Just the GNOME extension
 
-`make extension-zip` builds `dist/passkey@haythmkenway.github.io.shell-extension.zip` for extensions.gnome.org or for `gnome-extensions install`. It needs the `linux-passkey` service.
+`make extension-zip` builds `dist/passkey@cytechteam.dev.shell-extension.zip` for extensions.gnome.org or for `gnome-extensions install`. It needs the `linux-passkey` service.
 
 ## Using it
 
@@ -152,7 +152,7 @@ formats, installation on Arch/CachyOS with Niri, conflicts, and rollback.
                                                                         │  CTAP2 authenticator
                                                                         │  encrypted credential store ◀─ master key in login keyring
                                                                         │  polkit (pkcheck) ─▶ password / fingerprint dialog
-                                                                        └─ D-Bus io.github.haythmkenway.Passkey.Daemon
+                                                                        └─ D-Bus dev.cytechteam.Passkey.Daemon
                                                                                ▲                      ▲
                                                            GNOME Shell extension (prompts)    Passkeys app (management,
                                                                                               fallback prompt window)
@@ -161,7 +161,7 @@ formats, installation on Arch/CachyOS with Niri, conflicts, and rollback.
 - **Browser extension:** replaces `navigator.credentials.create()` and `get()` in each page and reports a user-verifying platform authenticator. Its background script takes each request's origin from the browser's record of the sending page, never from the page itself, and `passkeyd` acts as the WebAuthn client: it builds `clientDataJSON` from that origin and checks that the requested RP ID is the origin's host or a registrable suffix of it, using the Public Suffix List. A page can therefore only get signatures for its own site, as with the browser's own WebAuthn. Requests the extension leaves to the browser: security-key or phone hints, sign-ins with no passkey stored here, conditional (autofill) requests and cross-origin frames.
 - **Transport:** `passkeyd` creates a virtual HID device with the FIDO usage page through `/dev/uhid`. systemd's `60-fido-id.rules` recognizes it as a security token and grants the logged-in user access, as it would for a hardware key.
 - **Credentials:** every credential ID is self-contained. It holds the private key encrypted with a key derived from the master key and bound to the site's RP ID hash. Discoverable credentials also have a metadata record (site, account name, user handle) in `~/.local/share/linux-passkey/credentials.enc`, which is also encrypted. Discoverable credentials are only honored while their record exists, so deleting one really revokes it.
-- **User presence** is an explicit approval in the prompt. **User verification** is polkit action `io.github.haythmkenway.passkey.verify` (`auth_self`, never cached).
+- **User presence** is an explicit approval in the prompt. **User verification** is polkit action `dev.cytechteam.passkey.verify` (`auth_self`, never cached).
 - **Attestation:** packed self-attestation (no vendor certificate). AAGUID `5a5b2c1e-6f3d-4b7a-9c2e-8d1f0a3b4c5d`.
 
 ### Files
@@ -226,7 +226,7 @@ The end-to-end tests drive the authenticator with [python-fido2](https://github.
 
 ### D-Bus API
 
-Bus name `io.github.haythmkenway.Passkey.Daemon`, object `/io/github/haythmkenway/Passkey/Daemon`, interface `io.github.haythmkenway.Passkey1`:
+Bus name `dev.cytechteam.Passkey.Daemon`, object `/dev/cytechteam/Passkey/Daemon`, interface `dev.cytechteam.Passkey1`:
 
 | Member | Description |
 |---|---|
@@ -237,7 +237,7 @@ Bus name `io.github.haythmkenway.Passkey.Daemon`, object `/io/github/haythmkenwa
 | `ImportBitwarden(h sealed_export) → u` | Import a sealed memfd containing an official JSON export; requires keyring, explicit approval and system verification; returns only the added count |
 | `ResetAll() → b` | Delete everything (requires verification) |
 | `Retry()` | Try to open the passkey storage again (after unlocking the keyring) |
-| `WebAuthnCreate(s origin, s top_origin, s options, s handle) → s`, `WebAuthnGet(…) → s` | `navigator.credentials.create()` / `get()` with WebAuthn JSON options and results; errors are `io.github.haythmkenway.Passkey.WebAuthn.<DOMException name>` |
+| `WebAuthnCreate(s origin, s top_origin, s options, s handle) → s`, `WebAuthnGet(…) → s` | `navigator.credentials.create()` / `get()` with WebAuthn JSON options and results; errors are `dev.cytechteam.Passkey.WebAuthn.<DOMException name>` |
 | `WebAuthnHasCredentials(s origin, s options) → b`, `WebAuthnCancel(s handle)` | Whether a sign-in could use a passkey stored here; cancel a ceremony this caller started |
 | `GetStatus() → a{sv}`, `GetSettings() → a{sv}`, `SetSetting(s, v)` | Status (`state` is `starting`, `ready` or `error`) and settings. Only `always_verify` and `approval_timeout` can be set over D-Bus |
 | signal `ApprovalRequested(u id, s operation, s rp_id, s rp_name, as accounts, b verify)` | A prompt should be shown |

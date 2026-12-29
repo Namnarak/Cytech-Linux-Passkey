@@ -14,9 +14,9 @@ from . import paths
 
 log = logging.getLogger(__name__)
 
-HOST_NAME = "io.github.haythmkenway.passkey"
+HOST_NAME = "dev.cytechteam.passkey"
 CHROMIUM_EXTENSION_IDS = ["inchejkdadnaiiohleldjcchpebjnbnh"]
-FIREFOX_EXTENSION_ID = "linux-passkey@haythmkenway.github.io"
+FIREFOX_EXTENSION_ID = "linux-passkey@cytechteam.dev"
 
 # Chromium-based browsers: their folder under ~/.config.
 CHROMIUM_BROWSERS = (

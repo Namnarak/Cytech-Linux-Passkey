@@ -1,9 +1,10 @@
+import base64
 import hashlib
 import os
 
 import pytest
 
-from linux_passkey import keys
+from linux_passkey import keys, masterkey
 from linux_passkey.masterkey import MasterKeyError, MasterKeyManager
 from linux_passkey.store import CredentialStore
 
@@ -94,3 +95,25 @@ def test_snap_uses_its_own_keyring_item(monkeypatch):
     assert masterkey.schema_name() == masterkey.SCHEMA_NAME
     monkeypatch.setenv("SNAP", "/snap/linux-passkey/x1")
     assert masterkey.schema_name() == masterkey.SCHEMA_NAME + ".Snap"
+
+
+def test_master_key_is_carried_over_from_the_old_app_id(monkeypatch):
+    monkeypatch.delenv("SNAP", raising=False)
+    old = base64.b64encode(b"k" * 32).decode()
+    items = {masterkey.LEGACY_SCHEMA_NAME: old}
+
+    class Secret:
+        COLLECTION_DEFAULT = None
+
+        def password_lookup_sync(self, schema, attrs, cancel):
+            return items.get(schema)
+
+        def password_store_sync(self, schema, attrs, collection, label, value, cancel):
+            items[schema] = value
+            return True
+
+    backend = masterkey.SecretServiceBackend()
+    backend._secret = Secret()
+    backend._schema, backend._legacy = masterkey.SCHEMA_NAME, masterkey.LEGACY_SCHEMA_NAME
+    assert backend.load() == b"k" * 32
+    assert items == {masterkey.LEGACY_SCHEMA_NAME: old, masterkey.SCHEMA_NAME: old}

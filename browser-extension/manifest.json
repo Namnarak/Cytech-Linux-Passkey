@@ -30,7 +30,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "linux-passkey@haythmkenway.github.io",
+      "id": "linux-passkey@cytechteam.dev",
       "strict_min_version": "128.0"
     }
   }

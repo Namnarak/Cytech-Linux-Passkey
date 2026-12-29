@@ -1,11 +1,11 @@
 import Gio from 'gi://Gio';
 
-export const BUS_NAME = 'io.github.haythmkenway.Passkey.Daemon';
-export const OBJECT_PATH = '/io/github/haythmkenway/Passkey/Daemon';
+export const BUS_NAME = 'dev.cytechteam.Passkey.Daemon';
+export const OBJECT_PATH = '/dev/cytechteam/Passkey/Daemon';
 
 const INTERFACE_XML = `
 <node>
-  <interface name="io.github.haythmkenway.Passkey1">
+  <interface name="dev.cytechteam.Passkey1">
     <method name="RegisterAgent"/>
     <method name="UnregisterAgent"/>
     <method name="Respond">

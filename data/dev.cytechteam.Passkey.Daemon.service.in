@@ -1,4 +1,4 @@
 [D-BUS Service]
-Name=io.github.haythmkenway.Passkey.Daemon
+Name=dev.cytechteam.Passkey.Daemon
 Exec=@bindir@/passkeyd
 SystemdService=linux-passkey.service

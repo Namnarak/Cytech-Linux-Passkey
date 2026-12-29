@@ -36,7 +36,7 @@ class PromptWindow(Adw.ApplicationWindow):
         box.set_margin_start(24)
         box.set_margin_end(24)
 
-        icon = Gtk.Image.new_from_icon_name("io.github.haythmkenway.Passkey")
+        icon = Gtk.Image.new_from_icon_name("dev.cytechteam.Passkey")
         icon.set_pixel_size(64)
         box.append(icon)
 
@@ -132,7 +132,7 @@ def run_prompt(spec_json):
     from gi.repository import Gio
 
     app = Adw.Application(
-        application_id="io.github.haythmkenway.Passkey.Prompt",
+        application_id="dev.cytechteam.Passkey.Prompt",
         flags=Gio.ApplicationFlags.NON_UNIQUE,
     )
     holder = {}

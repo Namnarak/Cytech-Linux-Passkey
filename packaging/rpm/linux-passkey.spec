@@ -100,17 +100,17 @@ fi
 %{_prefix}/lib/systemd/user/linux-passkey.service
 %{_prefix}/lib/udev/rules.d/70-linux-passkey.rules
 %{_prefix}/lib/modules-load.d/linux-passkey.conf
-%{_datadir}/dbus-1/services/io.github.haythmkenway.Passkey.Daemon.service
-%{_datadir}/polkit-1/actions/io.github.haythmkenway.passkey.policy
-%{_datadir}/applications/io.github.haythmkenway.Passkey.desktop
-%{_datadir}/metainfo/io.github.haythmkenway.Passkey.metainfo.xml
-%{_datadir}/icons/hicolor/scalable/apps/io.github.haythmkenway.Passkey.svg
-%{_datadir}/icons/hicolor/symbolic/apps/io.github.haythmkenway.Passkey-symbolic.svg
+%{_datadir}/dbus-1/services/dev.cytechteam.Passkey.Daemon.service
+%{_datadir}/polkit-1/actions/dev.cytechteam.passkey.policy
+%{_datadir}/applications/dev.cytechteam.Passkey.desktop
+%{_datadir}/metainfo/dev.cytechteam.Passkey.metainfo.xml
+%{_datadir}/icons/hicolor/scalable/apps/dev.cytechteam.Passkey.svg
+%{_datadir}/icons/hicolor/symbolic/apps/dev.cytechteam.Passkey-symbolic.svg
 %{_mandir}/man1/passkeyd.1*
 %{_mandir}/man1/linux-passkey.1*
 
 %files -n gnome-shell-extension-linux-passkey
-%{_datadir}/gnome-shell/extensions/passkey@haythmkenway.github.io/
+%{_datadir}/gnome-shell/extensions/passkey@cytechteam.dev/
 
 %changelog
 * Mon Oct 19 2026 Linux Passkey contributors <noreply@github.com> - 0.1.0-1

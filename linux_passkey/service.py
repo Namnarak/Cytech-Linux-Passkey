@@ -17,7 +17,7 @@ log = logging.getLogger(__name__)
 
 # WebAuthn errors reach the browser extension as these D-Bus error names; the
 # part after the last dot is the DOMException name the website sees.
-WEBAUTHN_ERROR = "io.github.haythmkenway.Passkey.WebAuthn."
+WEBAUTHN_ERROR = "dev.cytechteam.Passkey.WebAuthn."
 
 INTERFACE_XML = """
 <node>
@@ -197,7 +197,7 @@ class PasskeyService:
             handler(sender, params.unpack(), invocation)
         except RuntimeError as e:
             invocation.return_dbus_error(
-                "io.github.haythmkenway.Passkey.Error.Unavailable", str(e)
+                "dev.cytechteam.Passkey.Error.Unavailable", str(e)
             )
         except PermissionError as e:
             invocation.return_dbus_error(

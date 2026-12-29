@@ -11,7 +11,7 @@ import {Extension, gettext as _, ngettext} from 'resource:///org/gnome/shell/ext
 import {BUS_NAME, OBJECT_PATH, PasskeyProxy, unpackDict} from './dbus.js';
 import {ApprovalDialog} from './dialog.js';
 
-const APP_DESKTOP_ID = 'io.github.haythmkenway.Passkey.desktop';
+const APP_DESKTOP_ID = 'dev.cytechteam.Passkey.desktop';
 
 const PasskeyIndicator = GObject.registerClass(
 class PasskeyIndicator extends PanelMenu.Button {

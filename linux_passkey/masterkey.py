@@ -16,10 +16,12 @@ from . import paths
 log = logging.getLogger(__name__)
 
 KEY_SIZE = 32
-SCHEMA_NAME = "io.github.haythmkenway.Passkey.MasterKey"
+SCHEMA_NAME = "dev.cytechteam.Passkey.MasterKey"
+# Keys created before the app ID changed are stored under this name.
+LEGACY_SCHEMA_NAME = "io.github.haythmkenway.Passkey.MasterKey"
 
 
-def schema_name():
+def schema_name(base=SCHEMA_NAME):
     """The keyring schema for this installation.
 
     The snap keeps its passkeys apart from a package install's, and the two
@@ -27,8 +29,8 @@ def schema_name():
     replaces any item with the same schema and attributes.
     """
     if os.environ.get("SNAP"):
-        return SCHEMA_NAME + ".Snap"
-    return SCHEMA_NAME
+        return base + ".Snap"
+    return base
 
 
 class MasterKeyError(RuntimeError):
@@ -64,6 +66,7 @@ class SecretServiceBackend:
     def __init__(self):
         self._secret = None
         self._schema = None
+        self._legacy = None
         try:
             import gi
 
@@ -71,10 +74,13 @@ class SecretServiceBackend:
             from gi.repository import Secret
 
             self._secret = Secret
-            self._schema = Secret.Schema.new(
-                schema_name(),
-                Secret.SchemaFlags.NONE,
-                {"purpose": Secret.SchemaAttributeType.STRING},
+            self._schema, self._legacy = (
+                Secret.Schema.new(
+                    schema_name(base),
+                    Secret.SchemaFlags.NONE,
+                    {"purpose": Secret.SchemaAttributeType.STRING},
+                )
+                for base in (SCHEMA_NAME, LEGACY_SCHEMA_NAME)
             )
         except (ImportError, ValueError) as e:
             log.debug("libsecret unavailable: %s", e)
@@ -89,10 +95,10 @@ class SecretServiceBackend:
             log.debug("Secret Service unavailable: %s", e)
             return False
 
-    def load(self):
+    def _lookup(self, schema):
         try:
             value = self._secret.password_lookup_sync(
-                self._schema, {"purpose": "master-key"}, None
+                schema, {"purpose": "master-key"}, None
             )
         except Exception as e:
             raise MasterKeyError("cannot read master key from keyring: %s" % e)
@@ -102,6 +108,15 @@ class SecretServiceBackend:
         if len(raw) != KEY_SIZE:
             raise MasterKeyError("corrupt master key in keyring")
         return raw
+
+    def load(self):
+        key = self._lookup(self._schema)
+        if key is None:
+            key = self._lookup(self._legacy)
+            if key is not None:
+                # Copied, not moved, so the previous version still opens the store.
+                self.save(key)
+        return key
 
     def save(self, key):
         try:

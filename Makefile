@@ -21,7 +21,7 @@ pkgdatadir = $(datadir)/linux-passkey
 libdir_sys = /usr/lib
 polkitdir = /usr/share/polkit-1/actions
 
-EXTENSION_UUID = passkey@haythmkenway.github.io
+EXTENSION_UUID = passkey@cytechteam.dev
 EXTENSION_DIR = gnome-extension/$(EXTENSION_UUID)
 VERSION = $(shell $(PYTHON) -c 'import linux_passkey; print(linux_passkey.__version__)')
 
@@ -45,9 +45,9 @@ lint:
 	cd browser-extension && npx --yes eslint@9.15.0 *.js
 	node --test tests/test_browser_bridge.cjs
 	$(PYTHON) -c 'import json; json.load(open("browser-extension/manifest.json"))'
-	desktop-file-validate data/io.github.haythmkenway.Passkey.desktop
-	appstreamcli validate --no-net data/io.github.haythmkenway.Passkey.metainfo.xml
-	xmllint --noout --dtdvalid /usr/share/polkit-1/policyconfig-1.dtd data/io.github.haythmkenway.passkey.policy
+	desktop-file-validate data/dev.cytechteam.Passkey.desktop
+	appstreamcli validate --no-net data/dev.cytechteam.Passkey.metainfo.xml
+	xmllint --noout --dtdvalid /usr/share/polkit-1/policyconfig-1.dtd data/dev.cytechteam.passkey.policy
 
 install: install-app install-locale install-extension
 
@@ -83,16 +83,16 @@ install-app:
 	install -d $(DESTDIR)$(libdir_sys)/systemd/user
 	$(SUBST) data/linux-passkey.service.in > $(DESTDIR)$(libdir_sys)/systemd/user/linux-passkey.service
 	install -d $(DESTDIR)$(datadir)/dbus-1/services
-	$(SUBST) data/io.github.haythmkenway.Passkey.Daemon.service.in > $(DESTDIR)$(datadir)/dbus-1/services/io.github.haythmkenway.Passkey.Daemon.service
+	$(SUBST) data/dev.cytechteam.Passkey.Daemon.service.in > $(DESTDIR)$(datadir)/dbus-1/services/dev.cytechteam.Passkey.Daemon.service
 	install -Dm 644 data/70-linux-passkey.rules $(DESTDIR)$(libdir_sys)/udev/rules.d/70-linux-passkey.rules
 	install -Dm 644 data/linux-passkey-modules.conf $(DESTDIR)$(libdir_sys)/modules-load.d/linux-passkey.conf
-	install -Dm 644 data/io.github.haythmkenway.passkey.policy $(DESTDIR)$(polkitdir)/io.github.haythmkenway.passkey.policy
-	install -Dm 644 data/io.github.haythmkenway.Passkey.desktop $(DESTDIR)$(datadir)/applications/io.github.haythmkenway.Passkey.desktop
-	install -Dm 644 data/io.github.haythmkenway.Passkey.metainfo.xml $(DESTDIR)$(datadir)/metainfo/io.github.haythmkenway.Passkey.metainfo.xml
-	install -Dm 644 data/icons/hicolor/scalable/apps/io.github.haythmkenway.Passkey.svg $(DESTDIR)$(datadir)/icons/hicolor/scalable/apps/io.github.haythmkenway.Passkey.svg
+	install -Dm 644 data/dev.cytechteam.passkey.policy $(DESTDIR)$(polkitdir)/dev.cytechteam.passkey.policy
+	install -Dm 644 data/dev.cytechteam.Passkey.desktop $(DESTDIR)$(datadir)/applications/dev.cytechteam.Passkey.desktop
+	install -Dm 644 data/dev.cytechteam.Passkey.metainfo.xml $(DESTDIR)$(datadir)/metainfo/dev.cytechteam.Passkey.metainfo.xml
+	install -Dm 644 data/icons/hicolor/scalable/apps/dev.cytechteam.Passkey.svg $(DESTDIR)$(datadir)/icons/hicolor/scalable/apps/dev.cytechteam.Passkey.svg
 	install -Dm 644 data/man/passkeyd.1 $(DESTDIR)$(datadir)/man/man1/passkeyd.1
 	install -Dm 644 data/man/linux-passkey.1 $(DESTDIR)$(datadir)/man/man1/linux-passkey.1
-	install -Dm 644 data/icons/hicolor/symbolic/apps/io.github.haythmkenway.Passkey-symbolic.svg $(DESTDIR)$(datadir)/icons/hicolor/symbolic/apps/io.github.haythmkenway.Passkey-symbolic.svg
+	install -Dm 644 data/icons/hicolor/symbolic/apps/dev.cytechteam.Passkey-symbolic.svg $(DESTDIR)$(datadir)/icons/hicolor/symbolic/apps/dev.cytechteam.Passkey-symbolic.svg
 
 install-extension:
 	install -d $(DESTDIR)$(datadir)/gnome-shell/extensions/$(EXTENSION_UUID)/icons
@@ -106,14 +106,14 @@ uninstall:
 	rm -rf $(DESTDIR)$(libexecdir)
 	rm -f $(DESTDIR)$(datadir)/man/man1/passkeyd.1 $(DESTDIR)$(datadir)/man/man1/linux-passkey.1
 	rm -f $(DESTDIR)$(libdir_sys)/systemd/user/linux-passkey.service
-	rm -f $(DESTDIR)$(datadir)/dbus-1/services/io.github.haythmkenway.Passkey.Daemon.service
+	rm -f $(DESTDIR)$(datadir)/dbus-1/services/dev.cytechteam.Passkey.Daemon.service
 	rm -f $(DESTDIR)$(libdir_sys)/udev/rules.d/70-linux-passkey.rules
 	rm -f $(DESTDIR)$(libdir_sys)/modules-load.d/linux-passkey.conf
-	rm -f $(DESTDIR)$(polkitdir)/io.github.haythmkenway.passkey.policy
-	rm -f $(DESTDIR)$(datadir)/applications/io.github.haythmkenway.Passkey.desktop
-	rm -f $(DESTDIR)$(datadir)/metainfo/io.github.haythmkenway.Passkey.metainfo.xml
-	rm -f $(DESTDIR)$(datadir)/icons/hicolor/scalable/apps/io.github.haythmkenway.Passkey.svg
-	rm -f $(DESTDIR)$(datadir)/icons/hicolor/symbolic/apps/io.github.haythmkenway.Passkey-symbolic.svg
+	rm -f $(DESTDIR)$(polkitdir)/dev.cytechteam.passkey.policy
+	rm -f $(DESTDIR)$(datadir)/applications/dev.cytechteam.Passkey.desktop
+	rm -f $(DESTDIR)$(datadir)/metainfo/dev.cytechteam.Passkey.metainfo.xml
+	rm -f $(DESTDIR)$(datadir)/icons/hicolor/scalable/apps/dev.cytechteam.Passkey.svg
+	rm -f $(DESTDIR)$(datadir)/icons/hicolor/symbolic/apps/dev.cytechteam.Passkey-symbolic.svg
 
 extension-zip:
 	mkdir -p dist

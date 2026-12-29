@@ -28,7 +28,7 @@ from gi.repository import Gio, GLib  # noqa: E402
 
 from . import DBUS_INTERFACE, DBUS_NAME, DBUS_PATH  # noqa: E402
 
-WEBAUTHN_ERROR = "io.github.haythmkenway.Passkey.WebAuthn."
+WEBAUTHN_ERROR = "dev.cytechteam.Passkey.WebAuthn."
 # Browsers refuse messages from a host larger than 1 MiB; requests are small.
 MAX_MESSAGE = 1024 * 1024
 

@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 `Daemon.run()` owns the session name
-`io.github.haythmkenway.Passkey.Daemon`. `Authenticator.execute()` serializes
+`dev.cytechteam.Passkey.Daemon`. `Authenticator.execute()` serializes
 USB and platform commands with a lock. `PasskeyService._ceremony()` runs
 outside the GTK/GLib loop; cancellations are bound to the D-Bus sender and
 operation handle. The HID transport also maintains keepalives during approval.

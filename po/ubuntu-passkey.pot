@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: linux_passkey/prompts.py:10
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:17
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:17
 msgid "Create a Passkey?"
 msgstr ""
 
@@ -34,12 +34,12 @@ msgid "{rp} wants to create a passkey."
 msgstr ""
 
 #: linux_passkey/prompts.py:13
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:21
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:21
 msgid "Create"
 msgstr ""
 
 #: linux_passkey/prompts.py:16
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:26
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:26
 msgid "Sign In With a Passkey?"
 msgstr ""
 
@@ -49,13 +49,13 @@ msgid "{rp} wants to sign you in with a passkey."
 msgstr ""
 
 #: linux_passkey/prompts.py:19 linux_passkey/prompts.py:25
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:28
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:34
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:28
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:34
 msgid "Sign In"
 msgstr ""
 
 #: linux_passkey/prompts.py:22
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:32
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:32
 msgid "Choose an Account"
 msgstr ""
 
@@ -65,7 +65,7 @@ msgid "Choose the account to sign in to {rp} with."
 msgstr ""
 
 #: linux_passkey/prompts.py:28
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:38
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:38
 msgid "Passkey Already Exists"
 msgstr ""
 
@@ -75,59 +75,59 @@ msgid "You already have a passkey for {rp} on this device."
 msgstr ""
 
 #: linux_passkey/prompts.py:31
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:40
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:40
 msgid "OK"
 msgstr ""
 
 #: linux_passkey/prompts.py:34
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:44
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:44
 msgid "Manage Passkeys?"
 msgstr ""
 
 #: linux_passkey/prompts.py:35
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:45
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:45
 msgid "A browser wants to view and manage the passkeys on this device."
 msgstr ""
 
 #: linux_passkey/prompts.py:37
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:46
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:46
 msgid "Allow"
 msgstr ""
 
 #: linux_passkey/prompts.py:40
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:56
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:56
 msgid "Use Linux Passkey?"
 msgstr ""
 
 #: linux_passkey/prompts.py:41
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:57
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:57
 msgid "A website wants to use the passkeys on this device."
 msgstr ""
 
 #: linux_passkey/prompts.py:43
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:58
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:58
 msgid "Use"
 msgstr ""
 
 #: linux_passkey/prompts.py:46 linux_passkey/app/window.py:350
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:50
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:50
 msgid "Delete All Passkeys?"
 msgstr ""
 
 #: linux_passkey/prompts.py:48
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:51
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:51
 msgid ""
 "A website or app asked to reset Linux Passkey. Every passkey will be "
 "permanently deleted."
 msgstr ""
 
 #: linux_passkey/prompts.py:52 linux_passkey/app/window.py:355
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:52
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:52
 msgid "Delete All"
 msgstr ""
 
 #: linux_passkey/prompts.py:60
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:12
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:12
 msgid "A website"
 msgstr ""
 
@@ -140,8 +140,8 @@ msgid "Passkeys for Linux: a FIDO2 authenticator built into your desktop."
 msgstr ""
 
 #: linux_passkey/app/prompt.py:21
-#: gnome-extension/passkey@haythmkenway.github.io/extension.js:19
-#: gnome-extension/passkey@haythmkenway.github.io/extension.js:217
+#: gnome-extension/passkey@cytechteam.dev/extension.js:19
+#: gnome-extension/passkey@cytechteam.dev/extension.js:217
 msgid "Linux Passkey"
 msgstr ""
 
@@ -150,18 +150,18 @@ msgid "Account"
 msgstr ""
 
 #: linux_passkey/app/prompt.py:63 linux_passkey/app/window.py:273
-#: gnome-extension/passkey@haythmkenway.github.io/dialog.js:92
+#: gnome-extension/passkey@cytechteam.dev/dialog.js:92
 msgid "Unnamed account"
 msgstr ""
 
 #: linux_passkey/app/prompt.py:75
-#: gnome-extension/passkey@haythmkenway.github.io/dialog.js:49
+#: gnome-extension/passkey@cytechteam.dev/dialog.js:49
 msgid "You will be asked to confirm your identity next."
 msgstr ""
 
 #: linux_passkey/app/prompt.py:83 linux_passkey/app/window.py:329
 #: linux_passkey/app/window.py:354
-#: gnome-extension/passkey@haythmkenway.github.io/dialog.js:54
+#: gnome-extension/passkey@cytechteam.dev/dialog.js:54
 msgid "Cancel"
 msgstr ""
 
@@ -230,7 +230,7 @@ msgid "Security"
 msgstr ""
 
 #: linux_passkey/app/window.py:121
-#: gnome-extension/passkey@haythmkenway.github.io/extension.js:35
+#: gnome-extension/passkey@cytechteam.dev/extension.js:35
 msgid "Always Verify Identity"
 msgstr ""
 
@@ -447,62 +447,62 @@ msgstr ""
 msgid "Could not save setting: %s"
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/extension.js:40
+#: gnome-extension/passkey@cytechteam.dev/extension.js:40
 msgid "Manage Passkeys"
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/extension.js:47
+#: gnome-extension/passkey@cytechteam.dev/extension.js:47
 msgid "Passkey service not running"
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/extension.js:53
+#: gnome-extension/passkey@cytechteam.dev/extension.js:53
 msgid "Passkeys cannot be opened"
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/extension.js:55
+#: gnome-extension/passkey@cytechteam.dev/extension.js:55
 msgid "Opening passkeys…"
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/extension.js:57
+#: gnome-extension/passkey@cytechteam.dev/extension.js:57
 msgid "Passkeys ready"
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/extension.js:59
+#: gnome-extension/passkey@cytechteam.dev/extension.js:59
 msgid "Security key unavailable"
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/extension.js:61
+#: gnome-extension/passkey@cytechteam.dev/extension.js:61
 #, javascript-format
 msgid "%d passkey"
 msgid_plural "%d passkeys"
 msgstr[0] ""
 msgstr[1] ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/extension.js:217
+#: gnome-extension/passkey@cytechteam.dev/extension.js:217
 msgid "The Passkeys app is not installed."
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:19
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:19
 #, javascript-format
 msgid "%s wants to create a passkey for %s."
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:20
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:20
 #, javascript-format
 msgid "%s wants to create a passkey."
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:27
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:27
 #, javascript-format
 msgid "%s wants to sign you in with a passkey."
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:33
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:33
 #, javascript-format
 msgid "Choose the account to sign in to %s with."
 msgstr ""
 
-#: gnome-extension/passkey@haythmkenway.github.io/prompts.js:39
+#: gnome-extension/passkey@cytechteam.dev/prompts.js:39
 #, javascript-format
 msgid "You already have a passkey for %s on this device."
 msgstr ""

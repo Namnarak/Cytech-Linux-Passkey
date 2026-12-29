@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.haythmkenway.Passkey</id>
+  <id>dev.cytechteam.Passkey</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Passkeys</name>
@@ -18,10 +18,10 @@
       <li>Approval prompts integrated into GNOME Shell</li>
     </ul>
   </description>
-  <launchable type="desktop-id">io.github.haythmkenway.Passkey.desktop</launchable>
+  <launchable type="desktop-id">dev.cytechteam.Passkey.desktop</launchable>
   <url type="homepage">https://github.com/Namnarak/Cytech-Linux-Passkey</url>
   <url type="bugtracker">https://github.com/Namnarak/Cytech-Linux-Passkey/issues</url>
-  <developer id="io.github.haythmkenway">
+  <developer id="dev.cytechteam">
     <name>Linux Passkey contributors</name>
   </developer>
   <screenshots>

@@ -15,7 +15,7 @@ from .ctap2 import Cancelled, Denied, Timeout
 
 log = logging.getLogger(__name__)
 
-ACTION_ID = "io.github.haythmkenway.passkey.verify"
+ACTION_ID = "dev.cytechteam.passkey.verify"
 
 # pkcheck(1) exit statuses
 PKCHECK_AUTHORIZED = 0

@@ -8,7 +8,7 @@
 
 'use strict';
 
-const HOST = 'io.github.haythmkenway.passkey';
+const HOST = 'dev.cytechteam.passkey';
 
 let port = null;
 let nextId = 1;
